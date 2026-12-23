@@ -34,6 +34,7 @@ SOURCE_PATHS = (
     "platformio.ini",
 )
 VERSION_PATTERN = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$")
+IGNORED_SOURCE_NAMES = {".DS_Store"}
 
 
 def files(paths: Iterable[str]) -> list[Path]:
@@ -48,7 +49,9 @@ def files(paths: Iterable[str]) -> list[Path]:
             result.extend(
                 child
                 for child in sorted(path.rglob("*"))
-                if child.is_file() and "__pycache__" not in child.parts
+                if child.is_file()
+                and "__pycache__" not in child.parts
+                and child.name not in IGNORED_SOURCE_NAMES
             )
     return sorted(set(result), key=lambda value: value.as_posix())
 
