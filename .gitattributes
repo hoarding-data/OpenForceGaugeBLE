@@ -1,0 +1,4 @@
+# Markdown uses two trailing spaces for explicit line breaks.
+*.md -whitespace
+
+*.bin binary

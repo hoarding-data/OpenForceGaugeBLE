@@ -1,0 +1,21 @@
+{
+  "name": "OpenForceGaugeBLE",
+  "version": "0.2.0",
+  "description": "Sensor-independent Progressor-compatible BLE peripheral library for ESP32",
+  "keywords": ["ble", "force", "load-cell", "esp32", "progressor"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoarding-data/OpenForceGaugeBLE.git"
+  },
+  "license": "Apache-2.0",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "headers": "OpenForceGaugeBLE.h",
+  "dependencies": {
+    "h2zero/NimBLE-Arduino": "2.6.0"
+  },
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

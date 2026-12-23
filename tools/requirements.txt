@@ -1,0 +1,12 @@
+# Do not compile PyObjC on Python 3.9/macOS. PyObjC 11.1 is the last supported
+# Python 3.9 line and publishes universal2 wheels for Intel and Apple Silicon.
+--only-binary=pyobjc-core,pyobjc-framework-CoreBluetooth,pyobjc-framework-Cocoa,pyobjc-framework-libdispatch
+pyobjc-core==11.1; sys_platform == "darwin" and python_version == "3.9"
+pyobjc-framework-CoreBluetooth==11.1; sys_platform == "darwin" and python_version == "3.9"
+pyobjc-framework-Cocoa==11.1; sys_platform == "darwin" and python_version == "3.9"
+pyobjc-framework-libdispatch==11.1; sys_platform == "darwin" and python_version == "3.9"
+
+# Bleak 2.0+ dropped Python 3.9. Use its last Python-3.9-compatible release
+# there and the current pinned release on newer interpreters.
+bleak==1.1.1; python_version == "3.9"
+bleak==3.1.0; python_version >= "3.10"

@@ -1,0 +1,25 @@
+name: Release artifacts
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio==6.2.0
+      - run: pio run
+      - name: Package without publishing
+        run: python scripts/package_release.py --version "${GITHUB_REF_NAME#v}" --include-firmware
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.ref_name }}-release-candidate
+          path: dist/
